@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume AI Analyzer</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <span>Resume<span class="accent">AI</span></span>
+        </div>
+
+        <span class="nav-label">Resume Analysis</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">SMART RESUME ANALYSIS</span>
+
+            <h1>Understand resume.<br>
+                <span class="accent">Discover potential.</span>
+            </h1>
+
+            <p>
+                Upload resume to identify skills and analyze
+                whether its text resembles AI-generated writing.
+            </p>
+        </section>
+
+        <section class="upload-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Upload Resume</h2>
+                    <p>Supported formats: PDF and DOCX · Maximum 5 MB</p>
+                </div>
+                <div class="document-icon">PDF</div>
+            </div>
+
+            <form id="resumeForm">
+
+                <label for="resume" id="dropArea" class="drop-area">
+                    <div class="upload-icon">↑</div>
+
+                    <h3>Choose a resume to analyze</h3>
+
+                    <p>
+                        Click here to select a file from your computer
+                    </p>
+
+                    <span class="file-note">
+                        PDF or DOCX only
+                    </span>
+                </label>
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf,.docx"
+                    hidden
+                    required
+                >
+
+                <div id="fileInfo" class="file-info hidden"></div>
+
+                <button
+                    type="submit"
+                    id="analyzeButton"
+                    class="primary-button"
+                >
+                    Analyze Resume →
+                </button>
+
+            </form>
+
+            <div id="status" class="status hidden" role="status"></div>
+        </section>
+
+        <section id="results" class="results hidden">
+
+            <div class="results-heading">
+                <div>
+                    <span class="eyebrow">ANALYSIS REPORT</span>
+                    <h2>Your Resume Results</h2>
+                </div>
+                <span class="report-badge">Analysis Complete</span>
+            </div>
+
+            <div class="metrics-grid">
+
+                <article class="metric-card">
+                    <span class="metric-label">Words Extracted</span>
+                    <strong id="wordCount">0</strong>
+                    <p>Readable resume words</p>
+                </article>
+
+                <article class="metric-card">
+                    <span class="metric-label">Skills Identified</span>
+                    <strong id="skillCount">0</strong>
+                    <p>Matching skill keywords</p>
+                </article>
+
+            </div>
+
+            <article class="result-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Detected Skills</h3>
+                        <p>Skills identified from the resume text</p>
+                    </div>
+                    <span class="result-icon">✓</span>
+                </div>
+
+                <div id="skillsList" class="skills-list"></div>
+
+                <p id="noSkills" class="muted hidden">
+                    No matching skills were found in the current
+                    skill dictionary.
+                </p>
+            </article>
+
+            <article class="result-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>AI-Generated Text Analysis</h3>
+                        <p>Machine-learning classifier results</p>
+                    </div>
+                    <span class="result-icon">AI</span>
+                </div>
+
+                <div id="aiUnavailable">
+                    <p class="notice">
+                        The AI detector has not been trained yet.
+                        Train the model with a labeled dataset to
+                        enable this analysis.
+                    </p>
+                </div>
+
+                <div id="aiAvailable" class="hidden">
+                    <div class="score-row">
+                        <span>AI-class score</span>
+                        <strong id="aiScore">--%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="aiProgress" class="progress-fill"></div>
+                    </div>
+
+                    <p class="notice">
+                        model training 
+                    </p>
+                </div>
+            </article>
+
+            <button
+                type="button"
+                id="resetButton"
+                class="secondary-button"
+            >
+                Analyze Another Resume
+            </button>
+
+        </section>
+
+        <footer>
+            <p>
+                Resume AI Analyzer 
+            </p>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
